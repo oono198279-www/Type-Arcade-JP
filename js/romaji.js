@@ -68,8 +68,11 @@ export class RomajiInput {
   get current(){return this.tokens[this.index];}
   get complete(){return this.index>=this.tokens.length;}
   get representative(){return this.tokens.map(t=>t.options[0]).join('');}
-  get remainingRepresentative(){return (this.complete?[]:[...this.current.options.slice(0,1).map(x=>x.slice(this.buffer.length)),...this.tokens.slice(this.index+1).map(t=>t.options[0])]).join('');}
-  get candidates(){return this.complete?[]:this.current.options.filter(x=>x.startsWith(this.buffer));}
+  get remainingRepresentative(){
+    if(this.complete)return '';
+    return this.candidates[0]+this.tokens.slice(this.index+1).map(t=>t.options[0]).join('');
+  }
+  get candidates(){return this.complete?[]:this.current.options.filter(x=>x.startsWith(this.buffer)).map(x=>x.slice(this.buffer.length));}
   input(key){
     if(this.complete||!key||key.length!==1)return {accepted:false,complete:this.complete};
     const trial=(this.buffer+key.toLowerCase()); const matches=this.current.options.filter(x=>x.startsWith(trial));
