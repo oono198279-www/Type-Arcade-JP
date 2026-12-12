@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本語ローマ字入力対応のタイピング練習＆アーケードゲーム">
+  <meta name="theme-color" content="#fff8e9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>TYPE ARCADE JP</title>
+  <link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ゲーム画面へ</a>
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="ホームへ"><span class="brand-key">⌨</span> TYPE ARCADE <em>JP</em></button>
+    <nav class="settings" aria-label="設定">
+      <button class="toggle" id="sound-toggle" aria-pressed="true">♪ サウンド <span></span></button>
+      <button class="toggle" id="motion-toggle" aria-pressed="true">✦ アニメ <span></span></button>
+      <button class="records-button" data-action="records">♛ 記録</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home-screen" class="screen home-screen" aria-labelledby="home-title">
+      <div class="intro">
+        <div class="star" aria-hidden="true">★<span>⌁</span></div>
+        <h1 id="home-title">指先から、<br><strong>ことばが弾む。</strong></h1>
+        <p>いろいろなローマ字入力に対応。自分のペースで、楽しく日本語タイピング。</p>
+        <div class="mode-switch" role="group" aria-label="モード選択">
+          <button class="mode active" data-mode="practice">⌨ 練習モード</button>
+          <button class="mode" data-mode="game">♜ ゲームモード</button>
+        </div>
+      </div>
+      <div class="course-panel">
+        <div class="panel-heading"><h2 id="course-heading">コースを選択</h2><span id="mode-note">時間制限なし</span></div>
+        <div id="course-list" class="course-list"></div>
+        <button id="start-button" class="primary-button" data-action="start">▶ Enterで開始</button>
+        <p class="key-hint">↑ ↓ で選択・Enter でスタート</p>
+      </div>
+    </section>
+
+    <section id="play-screen" class="screen play-screen" hidden aria-labelledby="prompt-text">
+      <div class="hud">
+        <div><span>KPM</span><strong id="kpm">0</strong></div>
+        <div><span>正確率</span><strong id="accuracy">100%</strong></div>
+        <div><span>ミス</span><strong id="misses">0</strong></div>
+        <div class="score-burst"><span>スコア</span><strong id="score">0</strong></div>
+        <div class="combo"><span>コンボ</span><strong id="combo">×0</strong></div>
+        <div id="timer-wrap"><span>残り</span><strong id="timer">--:--</strong></div>
+      </div>
+      <div class="progress-row"><span>進捗</span><div class="progress-track"><div id="progress-bar"></div></div><strong id="progress-text">0%</strong></div>
+      <article id="typing-card" class="typing-card">
+        <div id="reading" class="reading"></div>
+        <h2 id="prompt-text"></h2>
+        <div class="romaji-line" aria-label="ローマ字入力"><span id="typed-romaji"></span><span id="remaining-romaji"></span><i aria-hidden="true"></i></div>
+        <div id="candidate-note" class="candidate-note"></div>
+      </article>
+      <div class="play-footer"><p>日本語IMEをOFFにして入力してください</p><button class="pause-button" data-action="pause">Ⅱ Escで一時停止</button></div>
+      <div id="pause-overlay" class="overlay" hidden><div class="dialog"><h2>一時停止</h2><p>ひと息ついたら、また続けよう。</p><button class="primary-button" data-action="pause">Escで再開</button><button class="text-button" data-action="home">ホームへ</button></div></div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" hidden aria-labelledby="result-title">
+      <div class="confetti" aria-hidden="true"></div>
+      <div class="result-card">
+        <h1 id="result-title">おつかれさま！</h1>
+        <div class="rank-wrap"><span>ランク</span><strong id="rank">S</strong></div>
+        <div class="result-stats">
+          <div><span>スコア</span><strong id="result-score">0</strong></div>
+          <div><span>KPM</span><strong id="result-kpm">0</strong></div>
+          <div><span>正確率</span><strong id="result-accuracy">100%</strong></div>
+          <div><span>最大コンボ</span><strong id="result-combo">0</strong></div>
+        </div>
+        <p id="best-message"></p>
+        <div class="result-actions"><button class="primary-button" data-action="replay">↻ もう一度</button><button class="secondary-button" data-action="home">⌂ ホームへ</button></div>
+      </div>
+    </section>
+
+    <section id="records-screen" class="screen records-screen" hidden aria-labelledby="records-title">
+      <div class="records-head"><div><h1 id="records-title">プレイ記録</h1><p>記録はこのブラウザの中だけに保存されます。</p></div><button class="secondary-button" data-action="home">← ホームへ</button></div>
+      <div id="records-content"></div>
+      <button class="danger-button" data-action="clear-records">すべての記録を削除</button>
+    </section>
+  </main>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+  <script defer src="./js/register-sw.js"></script>
+</body>
+</html>

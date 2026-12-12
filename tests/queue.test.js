@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {ProblemQueue} from '../js/queue.js';
+test('all problems appear before reshuffle and boundary does not repeat',()=>{const items=[1,2,3,4].map(id=>({id}));let seed=1;const random=()=>((seed=seed*16807%2147483647)-1)/2147483646;const q=new ProblemQueue(items,{random});const first=[q.next(),q.next(),q.next(),q.next()];assert.equal(new Set(first.map(x=>x.id)).size,4);const next=q.next();assert.notEqual(next.id,first.at(-1).id);});
