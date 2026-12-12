@@ -50,3 +50,26 @@ document.addEventListener('keydown',e=>{
   if(active==='play'&&e.key==='Backspace')e.preventDefault();
 });
 setSetting('sound',saved.settings.sound);setSetting('motion',saved.settings.motion);renderCourses();setMode('practice');
+
+const touchKeyboard = $('touch-keyboard');
+const keyboardToggle = $('keyboard-toggle');
+for (const keys of ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', "-'[],./!?", ' ']) {
+  const row = document.createElement('div');
+  row.className = 'touch-key-row';
+  for (const key of keys) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.key = key;
+    button.textContent = key === ' ' ? 'Space' : key;
+    row.append(button);
+  }
+  touchKeyboard.append(row);
+}
+keyboardToggle.addEventListener('click', () => {
+  touchKeyboard.hidden = !touchKeyboard.hidden;
+  keyboardToggle.setAttribute('aria-expanded', String(!touchKeyboard.hidden));
+});
+touchKeyboard.addEventListener('click', event => {
+  const button = event.target.closest('button[data-key]');
+  if (button && game && !game.paused && !game.engine.complete) handleType(button.dataset.key);
+});

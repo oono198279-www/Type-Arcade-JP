@@ -58,7 +58,9 @@
         <div class="romaji-line" aria-label="ローマ字入力"><span id="typed-romaji"></span><span id="remaining-romaji"></span><i aria-hidden="true"></i></div>
         <div id="candidate-note" class="candidate-note"></div>
       </article>
-      <div class="play-footer"><p>日本語IMEをOFFにして入力してください</p><button class="pause-button" data-action="pause">Ⅱ Escで一時停止</button></div>
+      <div class="play-footer"><button type="button" id="keyboard-toggle" class="secondary-button" aria-controls="touch-keyboard" aria-expanded="false">⌨ USキーボード</button><button class="pause-button" data-action="pause">Ⅱ 一時停止</button></div>
+      <div id="touch-keyboard" class="touch-keyboard" role="group" aria-label="US画面キーボード" hidden></div>
+      <p class="keyboard-help">物理キーボードで入力する場合は日本語IMEをOFFにしてください。</p>
       <div id="pause-overlay" class="overlay" hidden><div class="dialog"><h2>一時停止</h2><p>ひと息ついたら、また続けよう。</p><button class="primary-button" data-action="pause">Escで再開</button><button class="text-button" data-action="home">ホームへ</button></div></div>
     </section>
 
