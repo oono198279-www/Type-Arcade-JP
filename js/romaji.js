@@ -52,8 +52,13 @@ export function tokenize(reading){
     if(!BASE[ch]) throw new Error(`入力未対応文字: ${ch}`);
     let options=BASE[ch];
     if(ch==='ん'){
-      const next=text[i+1]||'';
-      if(/^[あいうえおやゆよぁぃぅぇぉゃゅょ]/.test(next)) options=["n'",'nn','xn'];
+      const next=text[i+1];
+      const following=COMBO[text.slice(i+1,i+3)] || BASE[next] || [];
+      // A following consonant can confirm a lone n, except n and y.
+      // Keep ん explicit at the end, before punctuation and before っ.
+      const canOmitSecondN=following.length>0 &&
+        following.every(option=>/^[bcdfghjklmpqrstvwxz]/.test(option));
+      options=canOmitSecondN?['n','nn',"n'",'xn']:['nn',"n'",'xn'];
     }
     tokens.push({kana:ch,options});
   }
@@ -64,7 +69,7 @@ export function representativeRomaji(reading){return tokenize(reading).map(t=>t.
 
 export class RomajiInput {
   constructor(reading){this.tokens=tokenize(reading);this.reset();}
-  reset(){this.index=0;this.buffer='';this.typed='';this.accepted=[];}
+  reset(){this.index=0;this.buffer='';this.typed='';this.accepted=[];this.optionalNasalEnd=false;}
   get current(){return this.tokens[this.index];}
   get complete(){return this.index>=this.tokens.length;}
   get representative(){return this.tokens.map(t=>t.options[0]).join('');}
@@ -76,9 +81,18 @@ export class RomajiInput {
   input(key){
     if(this.complete||!key||key.length!==1)return {accepted:false,complete:this.complete};
     const trial=(this.buffer+key.toLowerCase()); const matches=this.current.options.filter(x=>x.startsWith(trial));
+    const lower=key.toLowerCase();
+    if(this.optionalNasalEnd&&(lower==='n'||lower==="'")){
+      this.optionalNasalEnd=false;
+      this.typed+=lower;
+      this.accepted[this.accepted.length-1]+=lower;
+      return {accepted:true,tokenComplete:false,complete:false,candidates:this.candidates};
+    }
     if(!matches.length)return {accepted:false,complete:false};
     this.buffer=trial;this.typed+=key.toLowerCase();
+    this.optionalNasalEnd=false;
     if(matches.includes(trial)){
+      this.optionalNasalEnd=this.current.kana==='ん'&&trial==='n';
       this.accepted.push(trial);this.index++;this.buffer='';
     }
     return {accepted:true,tokenComplete:this.buffer==='',complete:this.complete,candidates:this.candidates};
