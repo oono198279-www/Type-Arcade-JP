@@ -45,3 +45,18 @@
   .play-screen .romaji-line{padding-top:12px}
   .play-screen .play-footer{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:18px}
 }
+
+.typing-card .speech-play {
+  position: absolute; top: 6px; right: 8px;
+  width: 44px; height: 44px; padding: 0;
+  border: 2px solid var(--line); border-radius: 12px;
+  background: var(--paper); cursor: pointer; font-size: 1rem;
+}
+.speech-play[aria-pressed="true"] { background: #caffdf; }
+.typing-card:has(.speech-play) { padding-top: max(48px, 4vw); }
+#speech-settings { font-size: .85rem; padding: 8px 12px; }
+#speech-dialog { color: var(--ink); width: min(420px, calc(100% - 32px)); padding: 24px; }
+#speech-dialog::backdrop { background: rgba(62,18,75,.42); }
+.speech-rate-label { display: block; margin-top: 18px; }
+#speech-rate { width: 100%; accent-color: var(--purple); }
+#speech-rate:disabled, .speech-rate-label:has(+ :disabled) { opacity: .5; }

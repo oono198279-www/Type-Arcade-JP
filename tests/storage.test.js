@@ -1,4 +1,4 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {loadState,saveState,addRecord,bestFor,KEY} from '../js/storage.js';
 const memory=value=>({value,getItem(){return this.value},setItem(k,v){assert.equal(k,KEY);this.value=v}});
-test('corrupt storage safely falls back',()=>{assert.deepEqual(loadState(memory('{oops')).records,[]);assert.deepEqual(loadState(memory('null')).settings,{sound:true,motion:true});});
+test('corrupt storage safely falls back',()=>{assert.deepEqual(loadState(memory('{oops')).records,[]);assert.deepEqual(loadState(memory('null')).settings,{sound:true,motion:true,speech:false,speechRate:1});});
 test('records save, restore and best selection',()=>{const state=loadState(memory(null));addRecord(state,{mode:'game',course:'basic',score:10});addRecord(state,{mode:'game',course:'basic',score:30});assert.equal(bestFor(state,'game','basic').score,30);const store=memory(null);assert.equal(saveState(state,store),true);assert.equal(loadState(store).records.length,2);});

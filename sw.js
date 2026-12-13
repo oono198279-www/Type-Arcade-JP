@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `type-arcade-jp:${scope.pathname}:`;
 // Change this version whenever a precached file changes.
-const cacheName = cachePrefix + 'v8';
+const cacheName = cachePrefix + 'v9';
 const shell = new URL('index.html', scope).href;
 const assets = [
   'index.html',
@@ -11,6 +11,7 @@ const assets = [
   'js/queue.js',
   'js/romaji.js',
   'js/storage.js',
+  'js/speech.js',
   'js/register-sw.js',
   'manifest.webmanifest',
   'assets/icons/icon-192.png',
